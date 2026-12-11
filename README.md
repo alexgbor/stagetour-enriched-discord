@@ -11,8 +11,6 @@ Fall Out Boy · Quickplay
 
 It also shows *In the menus* and *Browsing the song library*, the game mode (Quickplay, Tour, Practice and its speed) and the time spent on the current song.
 
-*(Leer en español: [más abajo](#español).)*
-
 ## How it works
 
 It is a small companion app that runs in the Windows notification area. **It does not modify the game**: no injected code, no changed game files, nothing a game update can break.
@@ -132,14 +130,3 @@ A fan-made project, not affiliated with or endorsed by RedOctane Games, Discord 
 
 MIT licensed. See [LICENSE](LICENSE).
 
----
-
-## Español
-
-Muestra en tu perfil de Discord la canción que estás tocando en **STAGE TOUR**, igual que hace Steam.
-
-- **No modifica el juego.** Es una pequeña app que vive en el área de notificación de Windows. Lee el log en el que el juego ya escribe su *rich presence* de Steam (`Player.log`) y se la pasa a Discord. No toca el juego, así que no afecta al juego online ni a las clasificaciones.
-- **Instalación:** descarga el zip de la [última versión](https://github.com/alexgbor/stagetour-enriched-discord/releases/latest), descomprímelo en una carpeta donde se vaya a quedar (por ejemplo `Documentos\StageTourPresence`, **no en Descargas**) y haz doble clic en `StageTourPresence.exe` una sola vez. A partir de ahí se inicia sola con Windows y funciona cada vez que juegas, sin ventanas ni terminal. Si mueves la carpeta, vuelve a abrir el exe una vez desde el sitio nuevo.
-- **Desinstalar:** clic derecho en el icono ♫ → desmarca *Start with Windows* → *Exit*, y borra la carpeta.
-- **Opciones:** clic derecho en el icono ♫ → *Settings…* (artista, modo, tiempo, botón de Steam, texto en menús).
-- **Canciones nuevas (DLC):** añádelas a `%APPDATA%\StageTourPresence\songs.tsv` (`Artista<TAB>Título`) o, mejor, manda un pull request.
