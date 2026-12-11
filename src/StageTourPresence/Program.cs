@@ -33,9 +33,11 @@ namespace StageTourPresence
                 Application.SetCompatibleTextRenderingDefault(false);
 
                 using (var engine = new PresenceEngine(settings, songs))
+                using (var updates = new UpdateChecker(() => engine.Settings.CheckForUpdates, engine.ReplaceSongs))
                 {
                     engine.Start();
-                    Application.Run(new TrayApp(engine, firstRun));
+                    updates.Start();
+                    Application.Run(new TrayApp(engine, updates, firstRun));
                 }
                 AppLog.Write("Exited");
                 return 0;

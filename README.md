@@ -66,6 +66,7 @@ Right-click the ♫ icon:
 | `show_elapsed_time` | `true` | Show how long you have been on the current song |
 | `show_in_menus` | `true` | Show "In the menus" / "Browsing the song library" |
 | `show_steam_button` | `true` | Show a "STAGE TOUR on Steam" button on your profile |
+| `check_for_updates` | `true` | Fetch the latest song list and check for new versions once a day (see [Updates](#updates)) |
 | `large_image` | Steam header art | Any `https://` image, or an asset name from your Discord app |
 | `discord_app_id` | *(built in)* | Use your own Discord application instead (see below) |
 | `game_process_name` | `StageTour` | Only change this if the exe is renamed |
@@ -79,7 +80,7 @@ When the app doesn't know a song, it shows just the title. To add the artist, cr
 Some Band	Some New Song
 ```
 
-Better still, open a pull request that adds it to [`src/StageTourPresence/Resources/songs.tsv`](src/StageTourPresence/Resources/songs.tsv), so everyone gets it.
+Better still, open a pull request that adds it to [`src/StageTourPresence/Resources/songs.tsv`](src/StageTourPresence/Resources/songs.tsv). Once it is merged, every running copy of the app picks it up within a day (see [Updates](#updates)).
 
 ### Using your own Discord application
 
@@ -88,6 +89,15 @@ Discord shows *Playing &lt;application name&gt;*, and the application comes from
 1. **New Application**, name it `STAGE TOUR`.
 2. Optional: under *Rich Presence → Art Assets*, upload an image and set `large_image` to its name.
 3. Copy the **Application ID** into `discord_app_id` in `settings.ini`.
+
+## Updates
+
+Once a day, the app makes two small requests to this GitHub repository:
+
+- **The song list.** It downloads the latest [`songs.tsv`](src/StageTourPresence/Resources/songs.tsv), so artists of new DLC songs appear without installing anything. This is plain text (artist and title), never code.
+- **New versions.** It asks GitHub for the latest release. When there is a newer one, a notification appears (once per version), and the tray menu shows a *New version available* item that opens the download page. **Nothing is downloaded or installed automatically**; updating is still: download the zip, exit the app, replace the exe, start it again.
+
+Nothing about you or your games is sent; these are ordinary anonymous downloads from GitHub. Set `check_for_updates = false` to turn both off.
 
 ## FAQ
 
@@ -119,6 +129,7 @@ The exe ends up in `src/StageTourPresence/bin/Release/net48/`. It uses the proje
 | `SongDatabase.cs`, `Resources/songs.tsv` | Title → artist |
 | `LogTailer.cs` | Follows the log and notices when the game starts a new one |
 | `DiscordIpcClient.cs` | Minimal Discord RPC client over `\\.\pipe\discord-ipc-N`, with no dependencies |
+| `UpdateChecker.cs` | The daily song-list download and new-version check |
 | `PresenceEngine.cs` | The loop: detect the game, read the log, update Discord |
 | `TrayApp.cs`, `Program.cs`, `Autostart.cs` | The tray icon, single-instance startup, and "Start with Windows" |
 

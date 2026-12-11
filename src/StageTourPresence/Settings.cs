@@ -27,6 +27,7 @@ namespace StageTourPresence
         public bool ShowElapsedTime = true;
         public bool ShowInMenus = true;
         public bool ShowSteamButton = true;
+        public bool CheckForUpdates = true;
         public string LargeImage = DefaultLargeImage;
         public string GameProcessName = "StageTour";
         /// <summary>Empty means the default Unity location (%USERPROFILE%\AppData\LocalLow\RedOctane Games\Stage Tour\Player.log).</summary>
@@ -62,6 +63,7 @@ namespace StageTourPresence
                     case "show_elapsed_time": s.ShowElapsedTime = ParseBool(value, s.ShowElapsedTime); break;
                     case "show_in_menus": s.ShowInMenus = ParseBool(value, s.ShowInMenus); break;
                     case "show_steam_button": s.ShowSteamButton = ParseBool(value, s.ShowSteamButton); break;
+                    case "check_for_updates": s.CheckForUpdates = ParseBool(value, s.CheckForUpdates); break;
                     case "large_image": s.LargeImage = value; break;
                     case "game_process_name": if (value.Length > 0) s.GameProcessName = value; break;
                     case "player_log_path": s.PlayerLogPath = value; break;
@@ -101,6 +103,9 @@ namespace StageTourPresence
             sb.AppendLine();
             sb.AppendLine("# Big picture: an https:// image URL, or the name of an art asset uploaded to the Discord application.");
             sb.AppendLine("large_image = " + LargeImage);
+            sb.AppendLine();
+            sb.AppendLine("# Once a day, download the latest song list and check whether a new version exists (nothing is installed automatically).");
+            sb.AppendLine("check_for_updates = " + B(CheckForUpdates));
             sb.AppendLine();
             sb.AppendLine("# Advanced: only change these if the game is installed in an unusual way.");
             sb.AppendLine("game_process_name = " + GameProcessName);

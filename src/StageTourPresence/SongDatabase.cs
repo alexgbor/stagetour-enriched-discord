@@ -64,16 +64,22 @@ namespace StageTourPresence
                         db.AddTsv(reader.ReadToEnd());
             }
 
-            var userFile = Path.Combine(Settings.ConfigDirectory, "songs.tsv");
+            // Later sources override earlier ones: bundled list < latest list from GitHub < the user's own file.
+            AddFile(db, Path.Combine(Settings.ConfigDirectory, "songs.remote.tsv"));
+            AddFile(db, Path.Combine(Settings.ConfigDirectory, "songs.tsv"));
+            return db;
+        }
+
+        static void AddFile(SongDatabase db, string path)
+        {
             try
             {
-                if (File.Exists(userFile)) db.AddTsv(File.ReadAllText(userFile, Encoding.UTF8));
+                if (File.Exists(path)) db.AddTsv(File.ReadAllText(path, Encoding.UTF8));
             }
             catch (Exception e)
             {
-                AppLog.Write("Could not read " + userFile + ": " + e.Message);
+                AppLog.Write("Could not read " + path + ": " + e.Message);
             }
-            return db;
         }
     }
 }

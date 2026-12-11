@@ -69,6 +69,13 @@ namespace StageTourPresence
         /// </summary>
         public static string FindStringField(string json, string key)
         {
+            foreach (var value in FindStringFields(json, key)) return value;
+            return null;
+        }
+
+        /// <summary>Every string value of fields named <paramref name="key"/>, at any depth, in document order.</summary>
+        public static IEnumerable<string> FindStringFields(string json, string key)
+        {
             var needle = "\"" + key + "\"";
             int at = json.IndexOf(needle, StringComparison.Ordinal);
             while (at >= 0)
@@ -79,12 +86,14 @@ namespace StageTourPresence
                 {
                     i++;
                     SkipWs(json, ref i);
-                    if (i < json.Length && json[i] == '"') return ReadString(json, ref i);
-                    return null;
+                    if (i < json.Length && json[i] == '"')
+                    {
+                        var value = ReadString(json, ref i);
+                        if (value != null) yield return value;
+                    }
                 }
                 at = json.IndexOf(needle, at + 1, StringComparison.Ordinal);
             }
-            return null;
         }
 
         static void SkipWs(string s, ref int i)

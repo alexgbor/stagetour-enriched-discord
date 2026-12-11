@@ -299,3 +299,53 @@ public class LogTailerTests
         finally { File.Delete(path); }
     }
 }
+
+public class UpdateTests
+{
+    // Trimmed from a real GitHub "latest release" response: the author's html_url comes first on purpose.
+    const string ReleaseJson = @"{
+      ""author"": { ""login"": ""alexgbor"", ""html_url"": ""https://github.com/alexgbor"" },
+      ""html_url"": ""https://github.com/alexgbor/stagetour-enriched-discord/releases/tag/v1.2.0"",
+      ""tag_name"": ""v1.2.0"",
+      ""assets"": [ { ""browser_download_url"": ""https://github.com/x.zip"" } ]
+    }";
+
+    [Fact]
+    public void Reads_tag_and_release_page_from_github_reply()
+    {
+        var r = ReleaseInfo.Parse(ReleaseJson);
+        Assert.Equal("v1.2.0", r.Tag);
+        Assert.Equal("https://github.com/alexgbor/stagetour-enriched-discord/releases/tag/v1.2.0", r.Url);
+    }
+
+    [Theory]
+    [InlineData("1.2.0", "1.1.0.0", true)]
+    [InlineData("1.1", "1.1.0.0", false)]
+    [InlineData("1.1.0", "1.1.0.0", false)]
+    [InlineData("1.0.9", "1.1.0.0", false)]
+    [InlineData("2.0.0", "1.9.9.0", true)]
+    public void Compares_versions(string latest, string current, bool newer)
+        => Assert.Equal(newer, new ReleaseInfo { Version = Version.Parse(latest) }.IsNewerThan(Version.Parse(current)));
+
+    [Fact]
+    public void Ignores_links_outside_this_repository_and_bad_tags()
+    {
+        Assert.Null(ReleaseInfo.Parse(@"{""tag_name"":""v9.0.0"",""html_url"":""https://evil.example/releases/v9""}"));
+        Assert.Null(ReleaseInfo.Parse(@"{""tag_name"":""latest"",""html_url"":""https://github.com/alexgbor/stagetour-enriched-discord/releases/tag/latest""}"));
+        Assert.Null(ReleaseInfo.Parse(@"{""message"":""Not Found""}"));
+        Assert.Null(ReleaseInfo.Parse(""));
+    }
+
+    [Fact]
+    public void Accepts_the_real_song_list_and_rejects_junk()
+    {
+        Assert.True(UpdateChecker.LooksLikeSongList(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "songs.tsv"))));
+        Assert.False(UpdateChecker.LooksLikeSongList("<!DOCTYPE html><html>404</html>"));
+        Assert.False(UpdateChecker.LooksLikeSongList("Band\tSong\n"));
+        Assert.False(UpdateChecker.LooksLikeSongList(""));
+    }
+
+    [Fact]
+    public void Finds_all_fields_with_a_name()
+        => Assert.Equal(new[] { "a", "b" }, Json.FindStringFields(@"{""k"":""a"",""x"":{""k"":""b"",""k2"":""c""}}", "k").ToArray());
+}

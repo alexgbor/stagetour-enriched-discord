@@ -23,6 +23,7 @@
     <Compile Include="..\..\src\StageTourPresence\PresenceBuilder.cs" Link="App\PresenceBuilder.cs" />
     <Compile Include="..\..\src\StageTourPresence\Settings.cs" Link="App\Settings.cs" />
     <Compile Include="..\..\src\StageTourPresence\SongDatabase.cs" Link="App\SongDatabase.cs" />
+    <Compile Include="..\..\src\StageTourPresence\UpdateChecker.cs" Link="App\UpdateChecker.cs" />
     <None Include="..\..\src\StageTourPresence\Resources\songs.tsv" Link="songs.tsv" CopyToOutputDirectory="PreserveNewest" />
     <None Include="Fixtures\**" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

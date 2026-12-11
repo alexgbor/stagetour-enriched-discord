@@ -15,18 +15,18 @@ namespace StageTourPresence
         // Discord allows about 5 activity updates per 20 s; stay well under that.
         static readonly TimeSpan MinUpdateInterval = TimeSpan.FromSeconds(2);
 
-        readonly SongDatabase _songs;
+        volatile SongDatabase _songs;
         readonly LogParser _parser = new LogParser();
         readonly Thread _thread;
         readonly ManualResetEvent _stop = new ManualResetEvent(false);
 
-        Settings _settings;
+        volatile Settings _settings;
         DateTime _settingsStamp;
         LogTailer _tailer;
         DiscordIpcClient _discord;
         DateTime _nextConnectAttempt = DateTime.MinValue;
         DateTime _lastUpdate = DateTime.MinValue;
-        string _lastSentJson;
+        volatile string _lastSentJson;
 
         bool _gameRunning;
         bool _logReady;
@@ -48,6 +48,16 @@ namespace StageTourPresence
         }
 
         public void Start() => _thread.Start();
+
+        /// <summary>The settings currently in effect (reloaded when settings.ini changes).</summary>
+        public Settings Settings => _settings;
+
+        /// <summary>Use a new song list (e.g. after an update) from the next update on.</summary>
+        public void ReplaceSongs(SongDatabase songs)
+        {
+            _songs = songs;
+            _lastSentJson = null; // so a newly known artist shows up right away
+        }
 
         void Run()
         {

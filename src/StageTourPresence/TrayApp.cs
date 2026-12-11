@@ -10,22 +10,28 @@ namespace StageTourPresence
     public sealed class TrayApp : ApplicationContext
     {
         readonly PresenceEngine _engine;
+        readonly UpdateChecker _updates;
+        readonly ToolStripMenuItem _update;
+        string _updateUrl;
         readonly NotifyIcon _icon;
         readonly ToolStripMenuItem _status;
         readonly ToolStripMenuItem _enabled;
         readonly ToolStripMenuItem _autostart;
         readonly Timer _refresh;
 
-        public TrayApp(PresenceEngine engine, bool firstRun)
+        public TrayApp(PresenceEngine engine, UpdateChecker updates, bool firstRun)
         {
             _engine = engine;
+            _updates = updates;
 
             _status = new ToolStripMenuItem("Starting…") { Enabled = false };
             _enabled = new ToolStripMenuItem("Show on Discord", null, (s, e) => ToggleEnabled()) { Checked = true };
             _autostart = new ToolStripMenuItem("Start with Windows", null, (s, e) => ToggleAutostart());
+            _update = new ToolStripMenuItem("", null, (s, e) => OpenUpdatePage()) { Visible = false };
 
             var menu = new ContextMenuStrip();
             menu.Items.Add(_status);
+            menu.Items.Add(_update);
             menu.Items.Add(new ToolStripSeparator());
             menu.Items.Add(_enabled);
             menu.Items.Add(_autostart);
@@ -51,16 +57,45 @@ namespace StageTourPresence
 
             // Keep the hover tooltip current (NotifyIcon text is limited to 63 characters).
             _refresh = new Timer { Interval = 2000 };
-            _refresh.Tick += (s, e) => _icon.Text = Truncate("STAGE TOUR Presence\n" + _engine.Status, 63);
+            _refresh.Tick += (s, e) =>
+            {
+                _icon.Text = Truncate("STAGE TOUR Presence\n" + _engine.Status, 63);
+                ShowUpdateIfAny();
+            };
             _refresh.Start();
+            _icon.BalloonTipClicked += (s, e) => { if (_updateUrl != null) OpenUpdatePage(); };
 
             if (firstRun)
             {
+                // _updateUrl is still null here, so clicking this welcome balloon does nothing.
                 _icon.ShowBalloonTip(5000, "STAGE TOUR Discord Presence",
                     "Running in the notification area. Your current song will show on Discord while you play.",
                     ToolTipIcon.Info);
             }
         }
+
+        void ShowUpdateIfAny()
+        {
+            var release = _updates.AvailableUpdate;
+            if (release == null || release.Url == _updateUrl) return;
+            _updateUrl = release.Url;
+            _update.Text = "New version " + release.Tag + " available, click to download";
+            _update.Font = new Font(_update.Font, FontStyle.Bold);
+            _update.Visible = true;
+
+            // Pop up a notification only once per version, not at every Windows start.
+            var marker = Path.Combine(Settings.ConfigDirectory, "update-notified.txt");
+            try
+            {
+                if (File.Exists(marker) && File.ReadAllText(marker).Trim() == release.Tag) return;
+                File.WriteAllText(marker, release.Tag);
+            }
+            catch { }
+            _icon.ShowBalloonTip(10000, "STAGE TOUR Discord Presence " + release.Tag,
+                "A new version is available. Click here to download it.", ToolTipIcon.Info);
+        }
+
+        void OpenUpdatePage() => Open(_updateUrl);
 
         void ToggleEnabled()
         {
