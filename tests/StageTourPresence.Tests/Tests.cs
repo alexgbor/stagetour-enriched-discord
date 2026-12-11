@@ -224,7 +224,7 @@ public class PresenceBuilderTests
         Assert.Equal("Heartbreak Feels So Good", root.GetProperty("details").GetString());
         Assert.Equal(new DateTimeOffset(Start).ToUnixTimeMilliseconds(), root.GetProperty("timestamps").GetProperty("start").GetInt64());
         Assert.Equal("STAGE TOUR on Steam", root.GetProperty("buttons")[0].GetProperty("label").GetString());
-        Assert.StartsWith("https://", root.GetProperty("assets").GetProperty("large_image").GetString());
+        Assert.Equal("logo", root.GetProperty("assets").GetProperty("large_image").GetString());
     }
 
     [Fact]
@@ -249,6 +249,14 @@ public class SettingsTests
         Assert.False(back.ShowArtist);
         Assert.True(back.ShowMode);
         Assert.Equal(@"D:\x\Player.log", back.ResolvedPlayerLogPath);
+    }
+
+    [Fact]
+    public void Old_default_steam_image_written_by_v1_0_means_the_new_default()
+    {
+        var old = "large_image = https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4452700/7074777401ca32c928e7702567ee08c282ff7393/header.jpg";
+        Assert.Equal("logo", Settings.Parse(old).LargeImage);
+        Assert.Equal("https://example.com/mine.png", Settings.Parse("large_image = https://example.com/mine.png").LargeImage);
     }
 
     [Fact]

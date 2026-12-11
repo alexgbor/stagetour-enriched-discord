@@ -67,7 +67,7 @@ Right-click the ♫ icon:
 | `show_in_menus` | `true` | Show "In the menus" / "Browsing the song library" |
 | `show_steam_button` | `true` | Show a "STAGE TOUR on Steam" button on your profile |
 | `check_for_updates` | `true` | Fetch the latest song list and check for new versions once a day (see [Updates](#updates)) |
-| `large_image` | Steam header art | Any `https://` image, or an asset name from your Discord app |
+| `large_image` | `logo` | An art asset name from the Discord app, or any `https://` image |
 | `discord_app_id` | *(built in)* | Use your own Discord application instead (see below) |
 | `game_process_name` | `StageTour` | Only change this if the exe is renamed |
 | `player_log_path` | *(auto)* | Only change this if the game's log is in a non-standard place |
@@ -87,7 +87,7 @@ Better still, open a pull request that adds it to [`src/StageTourPresence/Resour
 Discord shows *Playing &lt;application name&gt;*, and the application comes from the [Discord Developer Portal](https://discord.com/developers/applications). The project's own application is built in, so this is optional. To use your own instead (for example, with different art):
 
 1. **New Application**, name it `STAGE TOUR`.
-2. Optional: under *Rich Presence → Art Assets*, upload an image and set `large_image` to its name.
+2. Under *Rich Presence → Art Assets*, upload a square image (at least 512×512) named `logo`. Or name it something else and set `large_image` to that name.
 3. Copy the **Application ID** into `discord_app_id` in `settings.ini`.
 
 ## Updates

@@ -18,8 +18,17 @@ namespace StageTourPresence
         /// </summary>
         public const string DefaultDiscordAppId = "1580917801378390068";
 
-        public const string DefaultLargeImage =
-            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4452700/7074777401ca32c928e7702567ee08c282ff7393/header.jpg";
+        /// <summary>Art asset uploaded to the project's Discord application (hosted by Discord itself).</summary>
+        public const string DefaultLargeImage = "logo";
+
+        /// <summary>
+        /// Earlier defaults. Version 1.0/1.1 wrote this Steam URL into settings.ini on first run, so a
+        /// settings file holding it exactly means "the default", not a choice the user made.
+        /// </summary>
+        static readonly string[] LegacyDefaultLargeImages =
+        {
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4452700/7074777401ca32c928e7702567ee08c282ff7393/header.jpg",
+        };
 
         public string DiscordAppId = DefaultDiscordAppId;
         public bool ShowArtist = true;
@@ -64,7 +73,9 @@ namespace StageTourPresence
                     case "show_in_menus": s.ShowInMenus = ParseBool(value, s.ShowInMenus); break;
                     case "show_steam_button": s.ShowSteamButton = ParseBool(value, s.ShowSteamButton); break;
                     case "check_for_updates": s.CheckForUpdates = ParseBool(value, s.CheckForUpdates); break;
-                    case "large_image": s.LargeImage = value; break;
+                    case "large_image":
+                        s.LargeImage = Array.IndexOf(LegacyDefaultLargeImages, value) >= 0 ? DefaultLargeImage : value;
+                        break;
                     case "game_process_name": if (value.Length > 0) s.GameProcessName = value; break;
                     case "player_log_path": s.PlayerLogPath = value; break;
                 }
