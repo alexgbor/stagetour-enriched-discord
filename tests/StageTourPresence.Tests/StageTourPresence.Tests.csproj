@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <!-- The app targets .NET Framework 4.8; the platform-independent logic is compiled in here directly. -->
+  <ItemGroup>
+    <Compile Include="..\..\src\StageTourPresence\AppLog.cs" Link="App\AppLog.cs" />
+    <Compile Include="..\..\src\StageTourPresence\GameState.cs" Link="App\GameState.cs" />
+    <Compile Include="..\..\src\StageTourPresence\Json.cs" Link="App\Json.cs" />
+    <Compile Include="..\..\src\StageTourPresence\LogParser.cs" Link="App\LogParser.cs" />
+    <Compile Include="..\..\src\StageTourPresence\LogTailer.cs" Link="App\LogTailer.cs" />
+    <Compile Include="..\..\src\StageTourPresence\PresenceBuilder.cs" Link="App\PresenceBuilder.cs" />
+    <Compile Include="..\..\src\StageTourPresence\Settings.cs" Link="App\Settings.cs" />
+    <Compile Include="..\..\src\StageTourPresence\SongDatabase.cs" Link="App\SongDatabase.cs" />
+    <None Include="..\..\src\StageTourPresence\Resources\songs.tsv" Link="songs.tsv" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Fixtures\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

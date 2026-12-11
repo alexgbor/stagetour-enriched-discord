@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- .NET Framework 4.8 ships with Windows 10/11, so users need nothing extra installed. -->
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>StageTourPresence</RootNamespace>
+    <AssemblyName>StageTourPresence</AssemblyName>
+    <Version>1.0.0</Version>
+    <Product>STAGE TOUR Discord Presence</Product>
+    <Description>Shows the song you are playing in STAGE TOUR on your Discord profile.</Description>
+    <Copyright>MIT License</Copyright>
+    <ApplicationIcon>Resources\app.ico</ApplicationIcon>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\songs.tsv" LogicalName="StageTourPresence.songs.tsv" />
+    <EmbeddedResource Include="Resources\app.ico" LogicalName="StageTourPresence.app.ico" />
+  </ItemGroup>
+
+</Project>

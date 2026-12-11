@@ -1,0 +1,188 @@
+[RebirthClient.Common.Loading.LoadingManager] Starting the LoadVenueRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The LoadVenueRoutine finished successfully in 2,6s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the SwitchToSceneRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The SwitchToSceneRoutine finished successfully in 1,0s.
+[RebirthClient.Common.Loading.LoadingManager] <b>Finished loading sequence in 7,8s.</b>
+[SocialManager] SetPresence RP_MENUS
+[ApiClient:Account] Rich presence published.
+[SocialManager] SetPresence RP_SONG_LIBRARY
+[ApiClient:Account] Rich presence published.
+[SocialManager] SetPresence RP_MENUS
+[ApiClient:Account] Rich presence published.
+[RebirthClient.Common.Loading.LoadingManager] <b>Beginning loading sequence...</b>
+[RebirthClient.Common.Loading.LoadingManager] Starting the LoadGameplayParametersRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The LoadGameplayParametersRoutine finished successfully in 0,0s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the LoadSongChartRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The LoadSongChartRoutine finished successfully in 0,0s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the LoadSongAudioRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The LoadSongAudioRoutine finished successfully in 0,4s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the LoadSongLipSyncRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The LoadSongLipSyncRoutine finished successfully in 0,0s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the LoadVenueRoutine.
+[RebirthClient.Common.Loading.LoadingManager] Unloaded unused assets in 0,2s.
+[RebirthClient.Common.Loading.LoadingManager] The LoadVenueRoutine finished successfully in 1,4s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the SwitchToSceneRoutine.
+[RebirthClient.Gameplay.GameplayManager] Initializing gameplay...
+[RebirthClient.Gameplay.GameplayManager] Gameplay Type: Quickplay
+[RebirthClient.Gameplay.GameplayManager] Gameplay Mode: Standard
+[RebirthClient.Gameplay.GameplayManager] Speed Percentage: 100%
+[RebirthClient.Gameplay.GameplayManager] Venue: GibsonGarage
+[RebirthClient.Gameplay.GameplayManager] Song ID: falloutboy_heartbreakfeelssogood
+[SocialManager] SetPresence RP_PLAYING_SONG, tokenIds: ["Heartbreak Feels So Good"]
+[GameplayManager] StartActivityCheck
+[SteamworksManager] StartActivity QuickPlay
+[RebirthClient.Common.Loading.LoadingManager] The SwitchToSceneRoutine finished successfully in 0,5s.
+[RebirthClient.Common.Loading.LoadingManager] <b>Finished loading sequence in 2,3s.</b>
+[RebirthClient.Common.Loading.LoadingManager] <b>Beginning loading sequence...</b>
+[RebirthClient.Common.Loading.LoadingManager] Starting the GameplayManager.InitializeGameplayRoutine.
+[ApiClient:Account] Rich presence published.
+[RebirthClient.Common.Loading.LoadingManager] The GameplayManager.InitializeGameplayRoutine finished successfully in 4,5s.
+[RebirthClient.Common.Loading.LoadingManager] <b>Finished loading sequence in 4,5s.</b>
+[GameplayManager] EndActivityCheck , _songEndHandled: False
+[RebirthClient.Common.Loading.LoadingManager] <b>Beginning loading sequence...</b>
+[RebirthClient.Common.Loading.LoadingManager] Starting the LoadGameplayParametersRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The LoadGameplayParametersRoutine finished successfully in 0,0s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the LoadSongChartRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The LoadSongChartRoutine finished successfully in 0,0s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the LoadSongAudioRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The LoadSongAudioRoutine finished successfully in 0,4s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the LoadSongLipSyncRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The LoadSongLipSyncRoutine finished successfully in 0,0s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the LoadVenueRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The LoadVenueRoutine finished successfully in 0,1s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the SwitchToSceneRoutine.
+[RebirthClient.Gameplay.GameplayManager] Initializing gameplay...
+[RebirthClient.Gameplay.GameplayManager] Gameplay Type: Quickplay
+[RebirthClient.Gameplay.GameplayManager] Gameplay Mode: Standard
+[RebirthClient.Gameplay.GameplayManager] Speed Percentage: 100%
+[RebirthClient.Gameplay.GameplayManager] Venue: GibsonGarage
+[RebirthClient.Gameplay.GameplayManager] Song ID: falloutboy_heartbreakfeelssogood
+[GameplayManager] StartActivityCheck
+[SteamworksManager] StartActivity QuickPlay
+[RebirthClient.Common.Loading.LoadingManager] The SwitchToSceneRoutine finished successfully in 0,2s.
+[RebirthClient.Common.Loading.LoadingManager] <b>Finished loading sequence in 0,7s.</b>
+[RebirthClient.Common.Loading.LoadingManager] <b>Beginning loading sequence...</b>
+[RebirthClient.Common.Loading.LoadingManager] Starting the GameplayManager.InitializeGameplayRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The GameplayManager.InitializeGameplayRoutine finished successfully in 3,8s.
+[RebirthClient.Common.Loading.LoadingManager] <b>Finished loading sequence in 3,8s.</b>
+[GameplayManager] EndActivityCheck , _songEndHandled: False
+[RebirthClient.Common.Loading.LoadingManager] <b>Beginning loading sequence...</b>
+[RebirthClient.Common.Loading.LoadingManager] Starting the LoadGameplayParametersRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The LoadGameplayParametersRoutine finished successfully in 0,0s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the LoadSongChartRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The LoadSongChartRoutine finished successfully in 0,0s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the LoadSongAudioRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The LoadSongAudioRoutine finished successfully in 0,3s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the LoadSongLipSyncRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The LoadSongLipSyncRoutine finished successfully in 0,0s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the LoadVenueRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The LoadVenueRoutine finished successfully in 0,1s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the SwitchToSceneRoutine.
+[RebirthClient.Gameplay.GameplayManager] Initializing gameplay...
+[RebirthClient.Gameplay.GameplayManager] Gameplay Type: Quickplay
+[RebirthClient.Gameplay.GameplayManager] Gameplay Mode: Standard
+[RebirthClient.Gameplay.GameplayManager] Speed Percentage: 100%
+[RebirthClient.Gameplay.GameplayManager] Venue: GibsonGarage
+[RebirthClient.Gameplay.GameplayManager] Song ID: falloutboy_heartbreakfeelssogood
+[GameplayManager] StartActivityCheck
+[SteamworksManager] StartActivity QuickPlay
+[RebirthClient.Common.Loading.LoadingManager] The SwitchToSceneRoutine finished successfully in 0,2s.
+[RebirthClient.Common.Loading.LoadingManager] <b>Finished loading sequence in 0,6s.</b>
+[RebirthClient.Common.Loading.LoadingManager] <b>Beginning loading sequence...</b>
+[RebirthClient.Common.Loading.LoadingManager] Starting the GameplayManager.InitializeGameplayRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The GameplayManager.InitializeGameplayRoutine finished successfully in 3,9s.
+[RebirthClient.Common.Loading.LoadingManager] <b>Finished loading sequence in 3,9s.</b>
+[RebirthClient.Gameplay.GameplayManager] Ending performance tracking replay...
+[GameplayManager] EndActivityCheck , _songEndHandled: True
+[SteamworksManager] EndActivity QuickPlay (Completed)
+[RebirthClient.Common.Loading.LoadingManager] <b>Beginning loading sequence...</b>
+[RebirthClient.Common.Loading.LoadingManager] Starting the CollectGameplayStatsRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The CollectGameplayStatsRoutine finished successfully in 0,0s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the LoadGameplayParametersRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The LoadGameplayParametersRoutine finished successfully in 0,0s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the SwitchToSceneRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The SwitchToSceneRoutine finished successfully in 0,1s.
+[RebirthClient.Common.Loading.LoadingManager] <b>Finished loading sequence in 0,1s.</b>
+[RebirthClient.Gameplay.GameplayManager] Got performance tracking results: OK - Replay verified successfully.
+[RebirthClient.Common.Loading.LoadingManager] <b>Beginning loading sequence...</b>
+[RebirthClient.Common.Loading.LoadingManager] Starting the LoadVenueRoutine.
+[RebirthClient.Common.Loading.LoadingManager] Unloaded unused assets in 0,1s.
+[RebirthClient.Common.Loading.LoadingManager] The LoadVenueRoutine finished successfully in 2,1s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the SwitchToSceneRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The SwitchToSceneRoutine finished successfully in 0,7s.
+[RebirthClient.Common.Loading.LoadingManager] <b>Finished loading sequence in 2,9s.</b>
+[SocialManager] SetPresence RP_SONG_LIBRARY
+[SocialManager] SetPresence RP_MENUS
+[ApiClient:Account] Rich presence published.
+[ApiClient:Account] Rich presence published.
+[SocialManager] SetPresence RP_SONG_LIBRARY
+[ApiClient:Account] Rich presence published.
+[SocialManager] SetPresence RP_MENUS
+[ApiClient:Account] Rich presence published.
+[RebirthClient.Common.Loading.LoadingManager] <b>Beginning loading sequence...</b>
+[RebirthClient.Common.Loading.LoadingManager] Starting the LoadGameplayParametersRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The LoadGameplayParametersRoutine finished successfully in 0,0s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the LoadSongChartRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The LoadSongChartRoutine finished successfully in 0,0s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the LoadSongAudioRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The LoadSongAudioRoutine finished successfully in 0,3s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the LoadSongLipSyncRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The LoadSongLipSyncRoutine finished successfully in 0,0s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the LoadVenueRoutine.
+[RebirthClient.Common.Loading.LoadingManager] Unloaded unused assets in 0,2s.
+[RebirthClient.Common.Loading.LoadingManager] The LoadVenueRoutine finished successfully in 1,8s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the SwitchToSceneRoutine.
+[RebirthClient.Gameplay.GameplayManager] Initializing gameplay...
+[RebirthClient.Gameplay.GameplayManager] Gameplay Type: Quickplay
+[RebirthClient.Gameplay.GameplayManager] Gameplay Mode: Standard
+[RebirthClient.Gameplay.GameplayManager] Speed Percentage: 100%
+[RebirthClient.Gameplay.GameplayManager] Venue: Skatepark
+[RebirthClient.Gameplay.GameplayManager] Song ID: oliviarodrigo_balladofahomeschooledgirl
+[SocialManager] SetPresence RP_PLAYING_SONG, tokenIds: ["ballad of a homeschooled girl"]
+[GameplayManager] StartActivityCheck
+[SteamworksManager] StartActivity QuickPlay
+[RebirthClient.Common.Loading.LoadingManager] The SwitchToSceneRoutine finished successfully in 0,4s.
+[RebirthClient.Common.Loading.LoadingManager] <b>Finished loading sequence in 2,5s.</b>
+[RebirthClient.Common.Loading.LoadingManager] <b>Beginning loading sequence...</b>
+[RebirthClient.Common.Loading.LoadingManager] Starting the GameplayManager.InitializeGameplayRoutine.
+[ApiClient:Account] Rich presence published.
+[RebirthClient.Common.Loading.LoadingManager] The GameplayManager.InitializeGameplayRoutine finished successfully in 3,5s.
+[RebirthClient.Common.Loading.LoadingManager] <b>Finished loading sequence in 3,5s.</b>
+[GameplayManager] EndActivityCheck , _songEndHandled: False
+[RebirthClient.Common.Loading.LoadingManager] <b>Beginning loading sequence...</b>
+[RebirthClient.Common.Loading.LoadingManager] Starting the LoadGameplayParametersRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The LoadGameplayParametersRoutine finished successfully in 0,0s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the LoadSongChartRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The LoadSongChartRoutine finished successfully in 0,0s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the LoadSongAudioRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The LoadSongAudioRoutine finished successfully in 0,3s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the LoadSongLipSyncRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The LoadSongLipSyncRoutine finished successfully in 0,0s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the LoadVenueRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The LoadVenueRoutine finished successfully in 0,2s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the SwitchToSceneRoutine.
+[RebirthClient.Gameplay.GameplayManager] Initializing gameplay...
+[RebirthClient.Gameplay.GameplayManager] Gameplay Type: Quickplay
+[RebirthClient.Gameplay.GameplayManager] Gameplay Mode: Standard
+[RebirthClient.Gameplay.GameplayManager] Speed Percentage: 100%
+[RebirthClient.Gameplay.GameplayManager] Venue: Skatepark
+[RebirthClient.Gameplay.GameplayManager] Song ID: oliviarodrigo_balladofahomeschooledgirl
+[GameplayManager] StartActivityCheck
+[SteamworksManager] StartActivity QuickPlay
+[RebirthClient.Common.Loading.LoadingManager] The SwitchToSceneRoutine finished successfully in 0,2s.
+[RebirthClient.Common.Loading.LoadingManager] <b>Finished loading sequence in 0,7s.</b>
+[RebirthClient.Common.Loading.LoadingManager] <b>Beginning loading sequence...</b>
+[RebirthClient.Common.Loading.LoadingManager] Starting the GameplayManager.InitializeGameplayRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The GameplayManager.InitializeGameplayRoutine finished successfully in 3,7s.
+[RebirthClient.Common.Loading.LoadingManager] <b>Finished loading sequence in 3,7s.</b>
+[RebirthClient.Gameplay.GameplayManager] Ending performance tracking replay...
+[GameplayManager] EndActivityCheck , _songEndHandled: True
+[SteamworksManager] EndActivity QuickPlay (Completed)
+[RebirthClient.Common.Loading.LoadingManager] <b>Beginning loading sequence...</b>
+[RebirthClient.Common.Loading.LoadingManager] Starting the CollectGameplayStatsRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The CollectGameplayStatsRoutine finished successfully in 0,0s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the LoadGameplayParametersRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The LoadGameplayParametersRoutine finished successfully in 0,0s.
+[RebirthClient.Common.Loading.LoadingManager] Starting the SwitchToSceneRoutine.
+[RebirthClient.Common.Loading.LoadingManager] The SwitchToSceneRoutine finished successfully in 0,1s.
+[RebirthClient.Common.Loading.LoadingManager] <b>Finished loading sequence in 0,1s.</b>
